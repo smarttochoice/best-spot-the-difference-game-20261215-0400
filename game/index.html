@@ -335,9 +335,9 @@ function drawPanel(lv,side){ // side 0 = now, 1 = +1 hour
  // found markers ring both pictures
  lv.diffs.forEach(d=>{if(!d.found)return;
    const x=ox+d.x,y=oy+d.y;
-   g.strokeStyle="#ffd166";g.lineWidth=5;circ(x,y,40);g.stroke();
-   g.strokeStyle="rgba(255,209,102,.45)";g.lineWidth=11;circ(x,y,40);g.stroke();
-   g.fillStyle="#2e9e5b";circ(x+30,y-30,14);g.fill();g.strokeStyle="#fff";g.lineWidth=3.4;g.beginPath();g.moveTo(x+23,y-30);g.lineTo(x+28,y-24);g.lineTo(x+38,y-37);g.stroke();
+   g.strokeStyle="rgba(255,209,102,.38)";g.lineWidth=9;circ(x,y,31);g.stroke();
+   g.strokeStyle="#ffd166";g.lineWidth=4.5;circ(x,y,31);g.stroke();
+   g.fillStyle="#2e9e5b";circ(x+23,y-23,12.5);g.fill();g.strokeStyle="#fff";g.lineWidth=3.2;g.beginPath();g.moveTo(x+17,y-23);g.lineTo(x+21.5,y-17.5);g.lineTo(x+30,y-29.5);g.stroke();
  });
  if(state.hintPulse>0&&state.hintDiff){const d=state.hintDiff;const x=ox+d.x,y=oy+d.y;
    const pr=30+((performance.now()/9)%70);g.strokeStyle=`rgba(255,90,90,${1-pr/110})`;g.lineWidth=5;circ(x,y,pr);g.stroke()}
@@ -410,6 +410,7 @@ function bg(){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#241a3
 function pill(x,y,w,h,label,sub,fill){rr(x,y,w,h,14);g.fillStyle=fill||"#33264f";g.fill();g.strokeStyle="#e8dcc0";g.lineWidth=2;g.stroke();txt(label,x+w/2,y+h/2-(sub?11:0),21,"#f4ecd8","center","bold");if(sub)txt(sub,x+w/2,y+h/2+17,14,"#cbbfe0","center")}
 function header(){
  txt("MIRRORLIGHT ATELIER",36,42,34,"#f4ecd8","left","bold");
+ g.fillStyle="#ffd166";g.fillRect(38,62,392,2.5);g.fillStyle="rgba(255,209,102,.35)";g.fillRect(38,66,392,1.2);
  txt("the right picture is the left one hour later",38,76,17,"#cbbfe0");
  txt("36 levels · 12 scenes · 288 differences · 60 medals · 4 modes",1244,42,17,"#ffd166","right","bold");
  const totalStars=Object.values(save.stars).reduce((a,b)=>a+b,0);
@@ -421,7 +422,7 @@ function drawPlay(){
  txt("Level "+(state.level+1)+" / 36 — "+lv.sc.name+" · hour "+(lv.tier+1)+" of 3 · "+lv.sc.sub,640,112,22,"#f4ecd8","center","bold");
  drawPanel(lv,0);drawPanel(lv,1);
  // centre spine: the hourglass between the pictures
- g.fillStyle="#e8dcc0";rr(632,PY+150,16,60,8);g.fill();txt("1h",640,PY+180,15,"#241a3d","center","bold");
+ g.fillStyle="#e8dcc0";rr(623,PY+148,34,64,17);g.fill();g.strokeStyle="#ffd166";g.lineWidth=2;g.stroke();txt("1h",640,PY+180,16,"#241a3d","center","bold");
  txt("→",640,PY+228,30,"#ffd166","center","bold");
  // bottom HUD: counter is unmissable
  const f=foundCount(),r=remaining();
@@ -478,8 +479,8 @@ function drawMap(){
    const shade2=g.createLinearGradient(x,y+52,x,y+140);shade2.addColorStop(0,"rgba(16,10,30,0)");shade2.addColorStop(1,"rgba(16,10,30,.78)");
    rr(x,y,286,140,14);g.fillStyle=shade2;g.fill();
    g.strokeStyle="#e8dcc0";g.lineWidth=2.4;rr(x,y,286,140,14);g.stroke();
-   g.fillStyle="rgba(16,10,30,.55)";rr(x+10,y+10,196,52,10);g.fill();
-   txt((i+1)+". "+sc.name,x+20,y+28,19,"#f8f1de","left","bold");
+   g.fillStyle="rgba(16,10,30,.58)";rr(x+10,y+10,244,52,10);g.fill();
+   txt((i+1)+". "+sc.name,x+20,y+28,18.5,"#f8f1de","left","bold");
    txt(sc.sub,x+20,y+50,14,"rgba(248,241,222,.88)","left","italic");
    for(let t=0;t<3;t++){const lvl=i*3+t,st=save.stars[lvl]||0,bx=x+18+t*88;
      rr(bx,y+82,76,42,10);g.fillStyle="rgba(20,14,36,.82)";g.fill();g.strokeStyle="#ffd166";g.lineWidth=1.8;g.stroke();
@@ -494,10 +495,10 @@ function drawWin(){
  rr(340,150,600,420,22);g.fillStyle="#2a1f45";g.fill();g.strokeStyle="#ffd166";g.lineWidth=3.4;g.stroke();
  txt("The hour is accounted for.",640,212,36,"#f4ecd8","center","bold");
  txt("★".repeat(state.winStars||1)+"☆".repeat(3-(state.winStars||1)),640,268,54,"#ffd166","center");
- txt(state.lv.sc.name+" · "+state.lv.diffs.length+" differences · "+state.winSecs+"s · "+state.mistakes+" mistakes",640,322,20,"#cbbfe0","center");
- txt("What time did here:",640,362,18,"#ffd166","center","bold");
+ txt(state.lv.sc.name+" · "+state.lv.diffs.length+" differences · "+state.winSecs+"s · "+state.mistakes+(state.mistakes===1?" mistake":" mistakes"),640,322,20,"#cbbfe0","center");
+ txt("What time did here:",640,356,18,"#ffd166","center","bold");
  const kinds=[...new Set(state.albumFound)];
- txt(kinds.slice(0,4).join("  ·  "),640,390,17,"#f4ecd8","center");txt(kinds.slice(4).join("  ·  "),640,416,17,"#f4ecd8","center");
+ txt(kinds.slice(0,3).join("  ·  "),640,378,16.5,"#f4ecd8","center");txt(kinds.slice(3,6).join("  ·  "),640,400,16.5,"#f4ecd8","center");txt(kinds.slice(6).join("  ·  "),640,422,16.5,"#f4ecd8","center");
  txt("Score "+state.score+"   ·   medals "+save.medals.length+"/60",640,448,19,"#cbbfe0","center");
  pill(420,472,200,60,"Next hour ▶","","#2e9e5b");
  pill(660,472,200,60,"Atelier wall","");
@@ -568,9 +569,10 @@ function frame(now){
 }
 // ---------- screenshot staging (?shot=cover|map|blitz|win) ----------
 const Q=new URLSearchParams(location.search),SHOT=Q.get("shot");
+if(SHOT){save.medals=MEDALS.slice(0,14);save.foundTotal=173;save.stars={0:3,1:3,2:2,3:3,4:2,6:3,7:1,9:2,12:3,15:2,18:1}}
 if(SHOT==="cover"){startLevel(1,"campaign");state.lv.diffs.slice(0,4).forEach(d=>d.found=true);state.score=640;state.combo=4;state.time=154;state.msg="Found — it changed colour.  +225";state.msgT=99;state.reticle={x:state.lv.diffs[5].x,y:state.lv.diffs[5].y,side:1}}
-else if(SHOT==="map"){save.stars={0:3,1:3,2:2,3:3,4:2,6:3,7:1,9:2,12:3,15:2,18:1};state.screen="map"}
-else if(SHOT==="blitz"){startLevel(22,"blitz");state.lv.diffs.slice(0,5).forEach(d=>d.found=true);state.score=1875;state.combo=5;state.time=37;state.mag=true;state.mouse={x:900,y:330};state.msg="Blitz — chain the scenes before the clock dies";state.msgT=99}
-else if(SHOT==="win"){startLevel(10,"campaign");state.lv.diffs.forEach(d=>d.found=true);state.score=1420;state.mistakes=1;state.winStars=3;state.winSecs=96;state.albumFound=state.lv.diffs.map(d=>d.label);state.screen="win"}
+else if(SHOT==="map"){state.screen="map"}
+else if(SHOT==="blitz"){startLevel(34,"blitz");state.lv.diffs.slice(0,5).forEach(d=>d.found=true);state.score=1875;state.combo=5;state.time=37;state.msg="Blitz — chain the scenes before the clock dies";state.msgT=99;state.reticle={x:state.lv.diffs[6].x,y:state.lv.diffs[6].y,side:1}}
+else if(SHOT==="win"){startLevel(10,"campaign");state.lv.diffs.forEach(d=>d.found=true);state.score=1420;state.mistakes=1;state.winStars=3;state.winSecs=96;save.foundTotal=181;state.albumFound=state.lv.diffs.map(d=>d.label);state.screen="win"}
 window.__mirror=state;requestAnimationFrame(frame);
 </script></body></html>

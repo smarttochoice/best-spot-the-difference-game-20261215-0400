@@ -10,6 +10,14 @@ lower, the tide comes in, tea goes cold, cats relocate, clocks agree briefly,
 the lighthouse beam sweeps round. The sun and moon travel between the two
 frames; the light deepens; what you hunt is the hour itself.
 
+![MIRRORLIGHT ATELIER — Harbour at Dawn, NOW vs +1 HOUR, 4 found and 4 to go](screenshots/1-cover.jpg)
+
+**288 differences across 36 levels in 12 painted scenes, 60 medals, 4 modes.**
+Two near-identical pictures side by side, gold rings on every change you have
+found, a counter that always says how many are left.
+
+![The Atelier Wall — 12 scenes, three hours each](screenshots/2-wall.jpg)
+
 ## Content
 - **36 levels** — 12 painted scenes (Harbour at Dawn, Lantern Market, Glasshouse,
   Old Library, Night Train, Bakery Window, Lighthouse Cove, Observatory Roof,

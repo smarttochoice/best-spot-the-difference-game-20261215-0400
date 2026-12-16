@@ -34,3 +34,9 @@ Judul: MIRRORLIGHT ATELIER — the right picture is the left one hour later: 36 
 Kelengkapan 9 (36 level/288 diff/4 mode/60 medal/save) · visual 7.5 (flat-vector bersih, backdrop per scene, tapi prop masih terasa grid ikon vs painted pemenang) · orisinalitas 8.5 (aturan dunia satu jam menghasilkan semua perbedaan) · kejelasan screenshot 9.5 (cover: dua gambar, 4 marker ditemukan, 4 belum, counter hijau besar, NOW vs +1 HOUR).
 Perkiraan judge: 68-78% (rank-25 tetangga ~71-76%). Margin vs gate top-50: isi 288 diff > 1/3 target pemenang (176 hotspot), hook kuat; visual di bawah pemenang painted, jadi peluang paid place ada tapi tidak pasti.
 Keputusan: SIAP SUBMIT menunggu Gas terpisah user. Fee $0. Submit TIDAK dilakukan di run ini.
+
+## Iterasi final v3 (16 Des 2026, Gas user 08:35 WIB, deadline 11:00)
+Blind v2: round2 rank 167/11621 skor 700995, round3 rank 157/12553 skor 695442 (round1 698/9926).
+Perubahan permukaan judge saja, mekanik inti tidak diubah: ring marker 40->31 (tidak lagi tumpang tindih), spine 1h dilebarkan (tidak terpotong), gold rule header, modal win teks jenis perbedaan wrap 3 baris di dalam modal + grammar "1 mistake", kartu map plate judul dilebarkan, screenshot staging angka progres kuat di depan (medals 14/60, found 173, bintang 25/108; bukan 0/60), blitz pindah Festival Street level 35/36 lens mati (sebelumnya Observatory lens raksasa mendominasi), README embed cover+wall dengan angka terkuat di depan.
+Playtest Firefox full-loop title->map->level1 klik 5/5 -> win 3 bintang 875 -> next hour -> hint 3->2, 0 error, request lokal saja. main.ts lokal exit 0, dossier 956276 byte, 4 screenshot <256KiB.
+Keputusan: GO submit v3 (jelas lebih bagus dari v2 pada permukaan yang dinilai; Force_Last aman).
